@@ -1062,6 +1062,8 @@ void terPlayer::universalLoad(SavePlayerData& data)
 	}
 
 	(SavePlayerStats&)stats = data.playerStats;
+	squadAttackActive_ = data.squadAttackActive;
+	squadAttackDelayEndTime_ = data.squadAttackDelayEndTime;
 
 	if(!data.currentTriggerChains.empty()){ // userSave
 		triggerChains_ = data.currentTriggerChains;
@@ -1095,6 +1097,8 @@ void terPlayer::universalSave(SavePlayerData& data, bool userSave) const {
 
 	if(userSave) {
         data.playerStats = stats;
+        data.squadAttackActive = squadAttackActive_;
+        data.squadAttackDelayEndTime = squadAttackDelayEndTime_;
         data.currentTriggerChains = triggerChains_;
     } else {
         data.currentTriggerChains.clear();

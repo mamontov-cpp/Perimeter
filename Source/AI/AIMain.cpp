@@ -287,6 +287,22 @@ int AIPlayer::BuildingsUnderConstruction()
 	return counter;
 }
 
+bool AIPlayer::canStartSquadAttack() const
+{
+	return !squadAttackActive_ && global_time() >= squadAttackDelayEndTime_;
+}
+
+void AIPlayer::beginSquadAttack()
+{
+	squadAttackActive_ = true;
+}
+
+void AIPlayer::finishSquadAttack(int attackDelay)
+{
+	squadAttackActive_ = false;
+	squadAttackDelayEndTime_ = global_time() + attackDelay * 1000;
+}
+
 terUnitSquad* AIPlayer::chooseSquad(ChooseSquadID chooseSquadID)
 {
 	if(!frame())

@@ -551,6 +551,8 @@ protected:
 	bool ignoreIntfCommands;
 
 	PlayerStats stats;
+	bool squadAttackActive_ = false;
+	int squadAttackDelayEndTime_ = 0;
 
 	typedef std::list<TriggerChain> TriggerChains;
 	TriggerChains triggerChains_;

@@ -912,6 +912,9 @@ bool ActionSquadOrderUnits::workedOut(AIPlayer& aiPlayer)
 
 bool ActionSquadAttack::automaticCondition(AIPlayer& aiPlayer) const
 {
+	if(!aiPlayer.canStartSquadAttack())
+		return false;
+
 	terUnitSquad* squad = aiPlayer.chooseSquad(chooseSquadID);
 	if(!squad || squad->Empty() || (squad->attackAction() && !squad->attackAction()->interruptable))
 		return false;
@@ -959,6 +962,9 @@ bool ActionSquadAttack::automaticCondition(AIPlayer& aiPlayer) const
 
 void ActionSquadAttack::activate(AIPlayer& aiPlayer)
 {
+	if(attackDelay > 0)
+		aiPlayer.beginSquadAttack();
+
 	terUnitSquad* squad = aiPlayer.chooseSquad(chooseSquadID);
 	if(squad){
 		if(squad->attackAction())
@@ -990,12 +996,18 @@ void ActionSquadAttack::interrupt(terUnitSquad* squad)
 
 bool ActionSquadAttack::workedOut(AIPlayer& aiPlayer)
 {
-	if(interrupt_)
+	if(interrupt_){
+		if(attackDelay > 0)
+			aiPlayer.finishSquadAttack(attackDelay);
 		return true;
+	}
 	
 	terUnitSquad* squad = aiPlayer.chooseSquad(chooseSquadID);
-	if(!squad)
+	if(!squad){
+		if(attackDelay > 0)
+			aiPlayer.finishSquadAttack(attackDelay);
 		return true;
+	}
 
 	if(attackTimer() && !squad->Empty()){
 		if(holdProduction)
@@ -1046,6 +1058,8 @@ bool ActionSquadAttack::workedOut(AIPlayer& aiPlayer)
 			else
 				squad->addWayPoint(squad->homePosition());
 		}
+		if(attackDelay > 0)
+			aiPlayer.finishSquadAttack(attackDelay);
 		return true;
 	}
 }

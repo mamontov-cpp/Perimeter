@@ -2073,6 +2073,7 @@ struct ActionSquadAttack : ActionForAI // Атаковать сквадом
 	int technics;
 	
 	int attackTime;
+	int attackDelay;
 	int remutateCounter; 
 	bool holdProduction;
 	
@@ -2092,6 +2093,7 @@ struct ActionSquadAttack : ActionForAI // Атаковать сквадом
 		officers = 0;
 		technics = 0;
 		attackTime = 180;
+		attackDelay = 0;
 		remutateCounter = 1;
 		holdProduction = false;
 		squadFollowDistance = 0;
@@ -2127,6 +2129,7 @@ struct ActionSquadAttack : ActionForAI // Атаковать сквадом
 		ar & TRANSLATE_OBJECT(technics, "Техников при базовой");
 		
 		ar & TRANSLATE_OBJECT(attackTime, "Время атаки");
+		ar & TRANSLATE_OBJECT(attackDelay, "Задержка после атаки, секунды");
 		ar & TRANSLATE_OBJECT(remutateCounter, "Домутировать при числе");
 		ar & TRANSLATE_OBJECT(holdProduction, "Заморозить производство на время атаки");
 		
@@ -2596,6 +2599,8 @@ struct SavePlayerData
 	SavePlayerStats playerStats;
 	std::vector<ShareHandle<SaveUnitData> > commonObjects;
     TriggerChainList currentTriggerChains;
+	bool squadAttackActive = false;
+	int squadAttackDelayEndTime = 0;
 	
 	SERIALIZE(ar) {
 		ar & WRAP_OBJECT(frame);
@@ -2604,6 +2609,8 @@ struct SavePlayerData
 		ar & WRAP_OBJECT(playerStats);
 		ar & WRAP_OBJECT(commonObjects);
 		ar & WRAP_OBJECT(currentTriggerChains);
+		ar & WRAP_OBJECT(squadAttackActive);
+		ar & WRAP_OBJECT(squadAttackDelayEndTime);
 	}
 };
 

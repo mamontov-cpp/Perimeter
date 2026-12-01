@@ -36,6 +36,10 @@ public:
 
 	terUnitSquad* chooseSquad(ChooseSquadID chooseSquadID);
 
+	bool canStartSquadAttack() const;
+	void beginSquadAttack();
+	void finishSquadAttack(int attackDelay);
+
 	void setAutomaticUsingField(int duration, bool onlyIfCoreDamaged) { automaticUsingFieldTimer_.start(duration); onlyIfCoreDamaged_ = onlyIfCoreDamaged; }
 
 	void checkLevelingAreaQuant();

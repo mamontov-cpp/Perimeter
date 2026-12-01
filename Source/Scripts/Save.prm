@@ -1669,6 +1669,7 @@ struct ActionSquadAttack : ActionForAI // Атаковать сквадом
 	int technics = 0; // Техников при базовой
 	
 	int attackTime = 180; // Время атаки
+	int attackDelay = 0; // Задержка после атаки, секунды
 	int remutateCounter = 1; // Домутировать при числе
 	bool holdProduction = false; // Заморозить производство на время атаки
 	
@@ -1702,6 +1703,7 @@ delegate:
 		ar & ARCHIVE_TRANS_OBJECT(technics, "Техников при базовой");
 		
 		ar & ARCHIVE_TRANS_OBJECT(attackTime, "Время атаки");
+		ar & ARCHIVE_TRANS_OBJECT(attackDelay, "Задержка после атаки, секунды");
 		ar & ARCHIVE_TRANS_OBJECT(remutateCounter, "Домутировать при числе");
 		ar & ARCHIVE_TRANS_OBJECT(holdProduction, "Заморозить производство на время атаки");
 		
