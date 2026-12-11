@@ -31,7 +31,8 @@ def walk_files(root: str) -> list[str]:
     files: list[str] = []
     for dirpath, _dirnames, filenames in os.walk(root, followlinks=False):
         for name in filenames:
-            files.append(os.path.join(dirpath, name))
+            if (not name.endswith(".h")) and (not name.endswith(".cpp")) and (not name.endswith(".gitignore")) and (not name.endswith(".py")) and (not name.endswith("CMakeLists.txt"))  and (not ("RESOURCE\\Worlds" in dirpath))  and (not ("Saves" in dirpath)) and (not ("Replay" in dirpath)) and (not "Video" in dirpath) :
+                files.append(os.path.join(dirpath, name))
     files.sort(key=lambda p: p.replace(os.sep, "/").lower())
     return files
 

@@ -1,0 +1,48 @@
+These identifiers are **not all shaders or files**. Most of the first group is **C++ data declared in script files**, while `DrawType…` and `VS…` are **rendering classes**.
+
+## UI and resource data
+
+| Entity | What it is | Role |
+|---|---|---|
+| `shell_galogram_table` | Array of 8 `ShellGalogramType` structs | Describes interface models: model path, radius, placement, angles, colors, camera settings. Not a shader. `Source/Scripts/GameShellSq.prm:155`, `Source/Scripts/GameShellSq.prm:180` |
+| `shell_galogram_texture` | `const char*` path | Points to `RESOURCE\EFFECT\lightmap.tga`. It is a filename string, not a texture object. `Source/Scripts/GameShellSq.prm:265` |
+| `_sqsh_cursors` | Array of `sqshCursor` structs | Cursor definitions: system/custom flag, hotspot behavior, image path, width and height. `Source/Scripts/GameShellSq.prm:21`, `Source/Scripts/GameShellSq.prm:30` |
+| `activeObjectSymbol` | One `EventSymbol` struct | UI animation descriptor for the active-object cursor, including image and timing. `Source/Scripts/GameShellSq.prm:271`, `Source/Scripts/GameShellSq.prm:280` |
+| `eventSymbols` | Array of two `EventSymbol` structs | Build and enemy notifications: images, periods, animation times, and optional sound. `Source/Scripts/GameShellSq.prm:284` |
+| `sPopupTexture` | `const char*` path | Points to `RESOURCE\Icons\intf\back_info.tga`, later loaded with `CreateTexture`. `Source/Scripts/GameShellSq.prm:324` |
+| `progress_texture` | `const char*` path | Points to `resource\icons\intf\progress.tga`, used for progress bars. `Source/Scripts/GameShellSq.prm:476` |
+| `mainMenuMusic` | `const char*` path | Points to `Resource\Music\Perimeter_Main.ogg`, passed to `PlayMusic`. `Source/Scripts/GameShellSq.prm:766` |
+| `sMessagesPromptFile` | `const char*` path | Points to `SCRIPTS\messages_prompt.txt`. It identifies a file; it is not the file’s text. `Source/Scripts/GameShellSq.prm:448` |
+| `_sqsh_controls` | Array of `sqshControlContainer` structs | Describes complete UI containers and their child controls, layout, images, state, and default buttons. `Source/UserInterface/InterfaceScript.h:307`, `Source/Scripts/InterfaceScriptExport.prm:243` |
+| `sqshImage` | C++ struct | Describes an image resource: texture path, source/destination rectangles, and resolution/faction variants. Not an image file or texture object. `Source/UserInterface/InterfaceScript.h:67` |
+
+## Camera, difficulty, and mutation data
+
+| Entity | What it is | Role |
+|---|---|---|
+| `cameraExplodingPrm` | Global `CameraExplodingPrm` struct | Contains three `HarmonicOscillator` values, one per camera axis, used to animate explosions. `Source/Game/Scripts/RigidBody.hi:64`, `Source/Game/CameraManager.cpp:193` |
+| `missionDifficultyPostfix` | Array of three strings | Difficulty suffixes: `"_easy"`, `"_normal"`, and an empty string for hard. `Source/Scripts/Config.prm:258` |
+| `mutation_times` | Array of nine integers | Phase durations for mutation animation, plus the sentinel entry. Values are millisecond-scale timings, not a class. `Source/Scripts/Mutation.prm:16` |
+
+## Rendering classes, shader wrappers, and flags
+
+| Entity | What it is | Role |
+|---|---|---|
+| `DrawTypeRadeon9700` | C++ class derived from `DrawType` | Radeon 9700 rendering backend. Owns and selects various scene and shadow shader wrappers. It is not itself a shader. `Source/Render/D3D/DrawType.h:87` |
+| `DrawTypeGeforce3` | C++ class derived from `DrawTypeFixedPipeline` | GeForce 3 fixed-function rendering backend. `Source/Render/D3D/DrawType.h:205` |
+| `DrawTypeRadeon8500` | C++ class derived from `DrawType` | Radeon 8500 rendering backend. `Source/Render/D3D/DrawType.h:146` |
+| `DrawTypeGeforceFX` | C++ class derived from `DrawTypeFixedPipeline` | GeForce FX fixed-function rendering backend. `Source/Render/D3D/DrawType.h:290` |
+| `VS9700ObjectScene` | C++ vertex-shader wrapper class | Holds shader constant handles and restores the object-scene shader for the Radeon 9700 path. `Source/Render/shader/shaders.h:204` |
+| `VSChaos` | C++ vertex-shader wrapper class | Handles chaos-effect vertex shader state, including UV transforms and fog. `Source/Render/shader/shaders.h:697` |
+| `bSupportTableFog` | `bool` member of `cD3DRender` | Indicates whether the D3D device supports table fog. It is a capability flag, not a shader. `Source/Render/D3D/D3DRender.h:71`, `Source/Render/D3D/D3DRender.cpp:285` |
+| `Option_ShadowMapSelf4x4` | `DebugType<int>` option | Boolean-style render option controlling the 4×4 shadow-map path, documented for Radeon 9700. `Source/Render/src/VisGeneric.cpp:60`, `Source/Render/src/VisGeneric.cpp:650` |
+| `VSGeforceFXObjectSceneLight` | C++ vertex-shader wrapper class | Stores lighting shader handles and selects/restores the GeForce FX object-lighting shader. `Source/Render/shader/shaders.h:604` |
+| `cVisGeneric` | Concrete C++ renderer class | High-level renderer facade for scenes, textures, fonts, effects, and the render device. `gb_VisGeneric` and `terVisGeneric` are pointers to it, not separate shader types. `Source/Render/src/VisGeneric.h:37`, `Source/Render/src/VisGeneric.cpp:96` |
+
+### Important distinctions
+
+- `sPopupTexture`, `progress_texture`, `shell_galogram_texture`, `mainMenuMusic`, and `sMessagesPromptFile` are **path strings**, not loaded resource objects.
+- `sqshImage`, `EventSymbol`, `sqshCursor`, and `sqshControlContainer` are **data structures**, not image files.
+- `VS9700ObjectScene`, `VSGeforceFXObjectSceneLight`, and `VSChaos` are **C++ wrappers around vertex shaders**, not standalone shader source files.
+- The `DrawType…` names are **rendering backend classes**, not individual shaders.
+- The `.prm`, `.hi`, `.cppi`, and `.inl` files contain source code or script definitions, but the identifiers themselves denote compiled C++ entities rather than “text segments.”

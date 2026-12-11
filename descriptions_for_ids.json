@@ -1,0 +1,1070 @@
+[
+  {
+    "name": "UNIT_ATTRIBUTE_ANY",
+    "description": "Специальное значение −2 для фильтров и команд: обозначает любой тип юнита, а не создаваемый игровой объект."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_NONE",
+    "description": "Специальное значение −1: отсутствие юнита, снаряда, результата или ссылки на атрибут; фабрика по ClassID NONE возвращает null."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_CORE",
+    "description": "Ядро — главное энергопроизводящее здание с зеропластом и защитным полем. Реализовано как terProtector; строится, подключается к сети, производит энергию и имеет вторую модель строительства."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_RELAY",
+    "description": "Трансмиттер — энергетическое здание для передачи энергии сети. Работает через terBuildingEnergy: проверяет подключение, управляет питанием, анимацией и подсветкой."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_COLLECTOR",
+    "description": "Коллектор — энергозависимое здание инфраструктуры. Общая логика terBuildingPowered управляет подключением, питанием, ремонтом, строительством и улучшениями."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SOLDIER_PLANT",
+    "description": "Завод по производству солдат. terBuildingPlant ведёт очередь и прогресс производства, расходует ресурсы и передаёт готовых базовых легионеров отряду."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_OFFICER_PLANT",
+    "description": "Завод по производству офицеров. terBuildingPlant ведёт очередь и прогресс производства, расходует ресурсы и передаёт готовых базовых легионеров отряду."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_TECHNIC_PLANT",
+    "description": "Завод по производству техников. terBuildingPlant ведёт очередь и прогресс производства, расходует ресурсы и передаёт готовых базовых легионеров отряду."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_COMMANDER",
+    "description": "Командный центр — энергозависимое здание, связанное с terUnitSquad. Через него выполняются базовые операции отряда; производство и состояние сохраняются вместе с объектом."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_LASER_STATION1",
+    "description": "Лаборатория лазерного оружия, уровень 1. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ROCKET_STATION1",
+    "description": "Лаборатория ракетного оружия, уровень 1. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BOMB_STATION1",
+    "description": "Лаборатория бомбового оружия, уровень 1. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FLY_STATION1",
+    "description": "Лаборатория лётной технологии, уровень 1. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SUBTERRA_STATION1",
+    "description": "Лаборатория подземной технологии, уровень 1. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ELECTRO_STATION1",
+    "description": "Лаборатория электрического оружия, уровень 1. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_EXODUS_STATION1",
+    "description": "Лаборатория фракции Исходников, уровень 1. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_EMPIRE_STATION1",
+    "description": "Лаборатория фракции Империи, уровень 1. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_HARKBACK_STATION1",
+    "description": "Лаборатория фракции Возвратников, уровень 1. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_LASER_STATION2",
+    "description": "Лаборатория лазерного оружия, уровень 2. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ROCKET_STATION2",
+    "description": "Лаборатория ракетного оружия, уровень 2. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BOMB_STATION2",
+    "description": "Лаборатория бомбового оружия, уровень 2. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FLY_STATION2",
+    "description": "Лаборатория лётной технологии, уровень 2. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SUBTERRA_STATION2",
+    "description": "Лаборатория подземной технологии, уровень 2. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ELECTRO_STATION2",
+    "description": "Лаборатория электрического оружия, уровень 2. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_EXODUS_STATION2",
+    "description": "Лаборатория фракции Исходников, уровень 2. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_EMPIRE_STATION2",
+    "description": "Лаборатория фракции Империи, уровень 2. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_HARKBACK_STATION2",
+    "description": "Лаборатория фракции Возвратников, уровень 2. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_LASER_STATION3",
+    "description": "Лаборатория лазерного оружия, уровень 3. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ROCKET_STATION3",
+    "description": "Лаборатория ракетного оружия, уровень 3. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BOMB_STATION3",
+    "description": "Лаборатория бомбового оружия, уровень 3. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ELECTRO_STATION3",
+    "description": "Лаборатория электрического оружия, уровень 3. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_EXODUS_STATION3",
+    "description": "Лаборатория фракции Исходников, уровень 3. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_EMPIRE_STATION3",
+    "description": "Лаборатория фракции Империи, уровень 3. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_HARKBACK_STATION3",
+    "description": "Лаборатория фракции Возвратников, уровень 3. Энергозависимое здание дерева развития: EnableStructure открывает связанные улучшения, а terBuildingPowered управляет подключением и питанием; уровни используют Upgrade/Downgrades."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_CORRIDOR_ALPHA",
+    "description": "Коридор Альфа — телепортационное строение для перемещения фрейма. terCorridorAlpha управляет циклом появления/исчезновения и связанным потенциалом."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_CORRIDOR_OMEGA",
+    "description": "Коридор Омега — телепортационное строение с собственными таймингами появления и исчезновения; реализовано отдельным классом terCorridorOmega."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_STATIC_BOMB",
+    "description": "Строение-бомба: энергозависимый объект с моделью bomb.m3d и боевыми параметрами в AttributeLibrary; использует общую логику powered-здания."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_LASER_CANNON",
+    "description": "Стационарная лазерная пушка. terBuildingMilitary сканирует цели и управляет зарядом/выстрелом."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ELECTRO_CANNON",
+    "description": "Стационарная электрическая пушка. terBuildingMilitary сканирует цели и управляет зарядом/выстрелом."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ROCKET_LAUNCHER",
+    "description": "Стационарная ракетная установка. terBuildingMilitary сканирует цели и управляет зарядом/выстрелом; создаваемый снаряд — UNIT_ATTRIBUTE_GUN_ROCKET_MISSILE."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GUN_HOWITZER",
+    "description": "Стационарная гаубица. terBuildingMilitary сканирует цели и управляет зарядом/выстрелом; создаваемый снаряд — UNIT_ATTRIBUTE_GUN_HOWITZER_BULLET."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GUN_SUBCHASER",
+    "description": "Стационарная установка против подземных юнитов. terBuildingMilitary сканирует цели и управляет зарядом/выстрелом; создаваемый снаряд — UNIT_ATTRIBUTE_GUN_SUBCHASER_BULLET."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GUN_SCUM_DISRUPTOR",
+    "description": "Спецоружие, вызывающее возмущение поверхности и вулкан скверны. terBuildingMilitary сканирует цели и управляет зарядом/выстрелом."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GUN_BALLISTIC",
+    "description": "Спецоружие баллистической ракеты. terBuildingMilitary сканирует цели и управляет зарядом/выстрелом; создаваемый снаряд — UNIT_ATTRIBUTE_BALLISTIC_MISSILE."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GUN_FILTH_NAVIGATOR",
+    "description": "Спецоружие вызова скверны в выбранной точке. terBuildingMilitary сканирует цели и управляет зарядом/выстрелом."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_SPOT",
+    "description": "Стационарный объект окружения с моделью filth_spot.m3d. Это здание карты terBuildingEnvironment, а не генератор UNIT_ATTRIBUTE_FILTH_SPOT."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_SPOT2",
+    "description": "Второй вариант стационарного scum-объекта окружения с отдельной моделью; использует terBuildingEnvironment."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_SPOT3",
+    "description": "Третий вариант стационарного scum-объекта окружения с отдельной моделью; использует terBuildingEnvironment."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_SPOT4",
+    "description": "Четвёртый вариант стационарного scum-объекта окружения с отдельной моделью; использует terBuildingEnvironment."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BLACK_HOLE",
+    "description": "Объект окружения «Чёрная дыра» с моделью filth_inferno.m3d; в игровой фабрике представлен нейтральным terBuildingEnvironment."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_STRUCTURE_MAX",
+    "description": "Граница диапазона идентификаторов строений; используется для индексации и проверки isBuilding, самостоятельного объекта не создаёт."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FRAME",
+    "description": "Фрейм — мобильная база игрока: создаёт энергию и зеропласт, стыкуется со строителями и отрядами. AttributeLibrary содержит модели для разных фракций; для особого варианта UnitAttribute.cpp может подменять модель на infected."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_TERRAIN_MASTER",
+    "description": "Бригадир — летающий строитель для работ с ландшафтом. Передвижение, строительные действия и состояние реализованы в terUnitTerrainMaster."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_TRUCK",
+    "description": "Ковш — небольшой наземный юнит с физикой и самостоятельным перемещением; создаётся как terUnitTruck."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BUILD_MASTER",
+    "description": "Прораб — летающий строитель, участвующий в возведении зданий и обработке строительных блоков; реализован terUnitBuildMaster."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BUILDING_BLOCK",
+    "description": "Строительный блок — материальный объект строительного процесса; создаётся как terUnitBuildingBlock и использует общую физику юнитов."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SOLDIER",
+    "description": "Базовый наземный солдат и атом мутаций. Действует в отряде и стреляет UNIT_ATTRIBUTE_SOLDIER_BULLET. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_OFFICER",
+    "description": "Базовый летающий офицер и атом мутаций; участвует в управлении и боевых построениях отряда. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_TECHNIC",
+    "description": "Базовый техник и атом мутаций; используется отрядом для поддержки, ремонта и транспортных операций. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SNIPER",
+    "description": "Лёгкий наземный легионер дальнего боя; параметры выстрела и урона задаются его weapon-конфигурацией. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ROCKER",
+    "description": "Лёгкий ракетный легионер; при атаке запускает управляемую UNIT_ATTRIBUTE_ROCKER_MISSILE. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_MORTAR",
+    "description": "Лёгкий артиллерийский легионер; стреляет баллистическим UNIT_ATTRIBUTE_MORTAR_BULLET. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_CEPTOR",
+    "description": "Тяжёлый летающий легионер; атакует с помощью UNIT_ATTRIBUTE_CEPTOR_MISSILE. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GYROID",
+    "description": "Лёгкий летающий боевой юнит; перемещение, выбор цели и атака выполняются общей логикой легионера. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_WARGON",
+    "description": "Тяжёлый наземный легионер; использует тяжёлый снаряд UNIT_ATTRIBUTE_WARGON_BULLET. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BOMBER",
+    "description": "Тяжёлый летающий бомбардировщик; сбрасывает UNIT_ATTRIBUTE_BOMB_BULLET на выбранную цель. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_R_PROJECTOR",
+    "description": "Средний ракетный легионер; запускает UNIT_ATTRIBUTE_PROJECTOR_MISSILE. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_UNSEEN",
+    "description": "Средний летающий легионер «Невидимка»; общая логика легионера поддерживает таймер невидимости и отключает эффекты в скрытом состоянии. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_STRAFER",
+    "description": "Лёгкий летающий легионер; ведёт огонь снарядами UNIT_ATTRIBUTE_STRAFER_BULLET. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_DISINTEGRATOR",
+    "description": "Тяжёлый летающий легионер «Дизинтегратор»; боевые свойства задаются конфигурацией оружия, а действия — логикой отряда. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_SPLITTER",
+    "description": "Средний наземный юнит геологического оружия; запускает UNIT_ATTRIBUTE_NATURE_RIFT и создаёт разлом. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_TWISTER",
+    "description": "Средний наземный юнит; создаёт UNIT_ATTRIBUTE_SCUM_TWISTER_CRATER и связанный эффект смерча скверны. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_HEATER",
+    "description": "Летающий юнит термического воздействия; использует UNIT_ATTRIBUTE_SCUM_HEATER_CRATER для создания нагревающего кратера. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_THROWER",
+    "description": "Тяжёлый наземный легионер; атакует снарядом UNIT_ATTRIBUTE_SCUM_THROWER_BULLET. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_EXTIRPATOR",
+    "description": "Тяжёлый наземный легионер; применяет подземный снаряд UNIT_ATTRIBUTE_EXTIRPATOR_BULLET. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_LEECH",
+    "description": "Средний легионер «Клещ» с отдельной моделью и конфигурацией спецоружия; действует через общую систему атаки отряда. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_LEAMO",
+    "description": "Тяжёлый легионер «Лимо»; боевые параметры и специальное воздействие определены в его weapon-конфигурации. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUMER",
+    "description": "Средний подземный легионер - Скаммер; использует подземный тип передвижения LEGION_SUBTERRANEAN. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_DIGGER",
+    "description": "Лёгкий подземный легионер - Диггер; перемещается и участвует в атаке как юнит LEGION_SUBTERRANEAN. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_PIERCER",
+    "description": "Тяжёлый наземный легионер; запускает подземный UNIT_ATTRIBUTE_PIERCER_BULLET и оставляет настроенные следы/кратеры. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_SPOT0",
+    "description": "Мутировавший юнит Возвратников «Скверна-Паук»: средний наземный легионер со способностью вызывать соответствующую скверну по weapon-конфигурации. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_SPOT1",
+    "description": "Мутировавший юнит Возвратников «Скверна-Акула»: средний наземный легионер, вызывающий скверну по параметрам своего оружия. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_SPOT2",
+    "description": "Мутировавший юнит Возвратников «Скверна-Демон»: средний наземный легионер с оружием вызова скверны. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_SPOT3",
+    "description": "Мутировавший юнит Возвратников «Скверна-Дракон»: средний наземный легионер с оружием вызова скверны. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_EFLAIR",
+    "description": "Лёгкий летающий легионер дополнения Eflair; использует общую боевую логику и отдельные параметры оружия. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_IMPALER",
+    "description": "Тяжёлый наземный легионер дополнения Impaler; его атака и урон настраиваются в AttributeLibrary. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_CONDUCTOR",
+    "description": "Летающий легионер дополнения Conductor; создаёт heater-кратер, а IronLegion.cpp ограничивает нагрев/заморозку визуального эффекта его модели. Общее перемещение, выбор цели и состояние реализованы в terUnitLegionary."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_LEGIONARY_MAX",
+    "description": "Граница диапазона идентификаторов легионеров; используется проверкой isLegionary и не является юнитом."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SQUAD",
+    "description": "Логический отряд легионеров без собственной модели. Хранит состав и приказы, управляет построением, атакой, транспортом, поддержкой и мутациями."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_ANTS",
+    "description": "Муравей первого набора скверны; наземный юнит, создаваемый роем terFilthSwarmAnt. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_WASP",
+    "description": "Оса первого набора; летающий сплайн-юнит, создаваемый terFilthSwarmWasp. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_WASP_EYE",
+    "description": "Вариант летающего глаза на логике осы; спот EYE передаёт этот атрибут в terFilthSwarmWasp. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_DRAGON_HEAD",
+    "description": "Сегмент дракона скверны: голову первого варианта. Ведёт тело по сплайну, управляет высотой и атакой через terFilthDragonHead. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_DRAGON_BODY",
+    "description": "Сегмент дракона скверны: тело первого варианта. Связывается с соседними сегментами и следует за головой через terFilthDragonBody. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_DRAGON_TAIL",
+    "description": "Завершающий сегмент дракона скверны: хвост первого варианта. Использует класс тела terFilthDragonBody и отдельную модель хвоста. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_GHOST",
+    "description": "Привидение скверны; летает к цели и атакует лучом через последовательность анимаций. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_EYE",
+    "description": "Самостоятельный глаз скверны с классом terFilthEye; отличается от варианта FILTH_WASP_EYE, создаваемого обычным спотом EYE. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_CROW",
+    "description": "Ворона первого набора; роем назначается отдельная цель для сплайн-полёта и атаки. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_DAEMON",
+    "description": "Демон первого набора; оставляет визуальные тени, деформирует землю и может входить в berserk-режим. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_RAT",
+    "description": "Крыса первого набора; наземное существо роя terFilthSwarmRat с преследованием и атакой цели. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_WORM",
+    "description": "Червь первого набора; появляется из земли, движется с CGeoWorm и атакует при контакте. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_SHARK",
+    "description": "Акула скверны; сплайн-движение сопровождается геоволной и сменой погружения. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_VOLCANO",
+    "description": "Снаряд обычного вулкана скверны; создаётся роем terFilthSwarmVolcano и наносит урон при столкновениях. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_VOLCANO_SCUM_DISRUPTOR",
+    "description": "Усиленный снаряд вулкана от Scum Disruptor; использует отдельные скорости, задержку урона и конфигурацию кратера. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_ANTS2",
+    "description": "Второй вариант муравья; использует terFilthAnt, но имеет отдельную модель и конфигурацию. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_SNAKE",
+    "description": "Змея скверны; поведенчески использует класс крысы, но имеет собственную модель и параметры. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_DRAGON_HEAD2",
+    "description": "Сегмент дракона скверны: голову второго варианта. Ведёт тело по сплайну, управляет высотой и атакой через terFilthDragonHead. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_DRAGON_BODY2",
+    "description": "Сегмент дракона скверны: тело второго варианта. Связывается с соседними сегментами и следует за головой через terFilthDragonBody. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_DRAGON_TAIL2",
+    "description": "Завершающий сегмент дракона скверны: хвост второго варианта. Использует класс тела terFilthDragonBody и отдельную модель хвоста. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_A_ANTS",
+    "description": "Муравей нового A-набора скверны с моделью aant.m3d; создаётся роем terFilthSwarmAnt. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_A_CROW",
+    "description": "Ворона нового A-набора с моделью abird.m3d; GetUnitID роя выбирает её для A_CROW-спота. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_A_DAEMON",
+    "description": "Демон нового A-набора; использует terFilthDaemon и отдельную модель ad_DAEMON.M3D. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_A_DRAGON_HEAD",
+    "description": "Сегмент дракона скверны: голову нового A-варианта. Ведёт тело по сплайну, управляет высотой и атакой через terFilthDragonHead. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_A_DRAGON_BODY",
+    "description": "Сегмент дракона скверны: тело нового A-варианта. Связывается с соседними сегментами и следует за головой через terFilthDragonBody. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_A_DRAGON_TAIL",
+    "description": "Завершающий сегмент дракона скверны: хвост нового A-варианта. Использует класс тела terFilthDragonBody и отдельную модель хвоста. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_A_EYE",
+    "description": "Глаз нового A-набора; A_EYE-спот создаёт его через роевую логику осы. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_A_RAT",
+    "description": "Крыса нового A-набора с моделью arat.m3d; создаётся роем terFilthSwarmRat. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_A_SPIDER",
+    "description": "Паук нового A-набора; использует поведение второго муравьиного роя и модели aspider/aspider1. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_A_WASP",
+    "description": "Оса нового A-набора с моделью awasp.m3d; создаётся и управляется роем осы. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_A_WORM",
+    "description": "Червь нового A-набора с моделью aworm.m3d; использует общую логику terFilthWorm. Атрибут задаёт модель, урон и допустимые классы целей."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_CEPTOR_MISSILE",
+    "description": "Управляемая ракета Цептора. Управляемая ракета: после запуска сопровождает цель, корректирует маршрут и поражает её при столкновении."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_PROJECTOR_MISSILE",
+    "description": "Управляемая ракета Р-Проектора. Управляемая ракета: после запуска сопровождает цель, корректирует маршрут и поражает её при столкновении."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ROCKER_MISSILE",
+    "description": "Управляемая ракета Рокера. Управляемая ракета: после запуска сопровождает цель, корректирует маршрут и поражает её при столкновении."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GUN_ROCKET_MISSILE",
+    "description": "Ракета стационарной ракетной установки. Управляемая ракета: после запуска сопровождает цель, корректирует маршрут и поражает её при столкновении."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BALLISTIC_MISSILE",
+    "description": "Баллистическая ракета спецоружия; в конфигурации использует класс обычного снаряда. Баллистический снаряд: сохраняет скорость и источник, движется к цели, проверяет столкновения и наносит урон."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_WARGON_BULLET",
+    "description": "Тяжёлый снаряд Варгона. Баллистический снаряд: сохраняет скорость и источник, движется к цели, проверяет столкновения и наносит урон."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_MORTAR_BULLET",
+    "description": "Артиллерийский снаряд Мортара. Баллистический снаряд: сохраняет скорость и источник, движется к цели, проверяет столкновения и наносит урон."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GUN_HOWITZER_BULLET",
+    "description": "Снаряд стационарной гаубицы. Баллистический снаряд: сохраняет скорость и источник, движется к цели, проверяет столкновения и наносит урон."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_THROWER_BULLET",
+    "description": "Снаряд Метателя. Баллистический снаряд: сохраняет скорость и источник, движется к цели, проверяет столкновения и наносит урон."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SOLDIER_BULLET",
+    "description": "Пуля базового солдата. Баллистический снаряд: сохраняет скорость и источник, движется к цели, проверяет столкновения и наносит урон."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_STRAFER_BULLET",
+    "description": "Снаряд Стрейфера. Баллистический снаряд: сохраняет скорость и источник, движется к цели, проверяет столкновения и наносит урон."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_EXTIRPATOR_BULLET",
+    "description": "Подземный снаряд Икстирпатора. Подземный снаряд: перемещается под поверхностью, отслеживает пройденную позицию и оставляет следы/кратеры по конфигурации."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_PIERCER_BULLET",
+    "description": "Подземный снаряд Пирсера. Подземный снаряд: перемещается под поверхностью, отслеживает пройденную позицию и оставляет следы/кратеры по конфигурации."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GUN_SUBCHASER_BULLET",
+    "description": "Подземный снаряд установки Subchaser. Подземный снаряд: перемещается под поверхностью, отслеживает пройденную позицию и оставляет следы/кратеры по конфигурации."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_HEATER_CRATER",
+    "description": "Кратер Грелки: применяет scumHeater Toolzer, показывает эффект и существует ограниченное время."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_PIERCER_MOVEMENT_CRATER",
+    "description": "След/кратер движения Пирсера: сохраняется как обычный объект и применяет scumPiercer Toolzer."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_TWISTER_CRATER",
+    "description": "Кратер Твистера: применяет scumTwister Toolzer к поверхности."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_STORM",
+    "description": "Смерч скверны как движущийся снаряд с собственной моделью и таймером свободного движения. Движущийся смерч скверны: управляет свободным движением и временем жизни после запуска к цели."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FRAME_KAPUT_CRATER",
+    "description": "Кратер разрушенного фрейма с эффектом Scum_Heater и увеличенным временем жизни."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_NATURE_TORPEDO",
+    "description": "Подземная торпеда геологического оружия: движется в выбранном направлении и создаёт деформацию на заданной дистанции; модель в атрибуте не задана."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_NATURE_FAULT",
+    "description": "Геологический сдвиг без m3d-модели: объект terNatureFault создаёт и обновляет sGeoFault."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_MONK",
+    "description": "Monk — вспомогательный юнит с моделью Molelshik.m3d и INTERPOLATION_ID_CONGREGATION. В текущей фабрике UNIT_CLASS_ID_MONK намеренно вызывает assert и возвращает null, то есть обычное создание отключено."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ALPHA_POTENTIAL",
+    "description": "Служебный объект потенциала коридора Альфа; наследует статическую модель dzot.m3d и создаётся как terUnitAplhaPotential для логики телепортации."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FILTH_SPOT",
+    "description": "Сам генератор скверны, а не отдельное существо: хранит terFilthSpotID, таймеры и список роёв и периодически вызывает GenerationProcess."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GEO_INFLUENCE",
+    "description": "Периодический источник поднятия/опускания ландшафта; terGeoInfluence запускает CGeoInfluence по таймерам активации и атаки."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GEO_BREAK",
+    "description": "Периодический источник разрывов ландшафта; terGeoBreak создаёт заданное число geoBreak1 и управляет их жизненным циклом."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GEO_FAULT",
+    "description": "Периодический источник геологического сдвига заданной длины и направления; реализован terGeoFault и sGeoFault."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_GEO_HEAD",
+    "description": "Периодический источник движущейся геологической головы; terGeoHead запускает s_HeadGeoAction по общим таймерам."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BOMB_BULLET",
+    "description": "Авиабомба Бомбардировщика. Баллистический снаряд: сохраняет скорость и источник, движется к цели, проверяет столкновения и наносит урон."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_DEBRIS_BULLET",
+    "description": "Базовый летящий обломок, при разрушении создающий кратер. Обломок, при взрыве создающий кратер; расширяет обычный снаряд-обломок обработкой разрушения."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_DEBRIS_INSECT",
+    "description": "Обломок небольшого существа; использует набор моделей insect. Летящий обломок: наследует баллистическое движение снаряда и использует набор моделей обломков из конфигурации."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_DEBRIS_UNIT",
+    "description": "Обломок юнита; использует набор моделей unit. Летящий обломок: наследует баллистическое движение снаряда и использует набор моделей обломков из конфигурации."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_DEBRIS_STRUCTURE",
+    "description": "Крупный обломок здания; использует набор моделей structure. Летящий обломок: наследует баллистическое движение снаряда и использует набор моделей обломков из конфигурации."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_DESTRUCTION_CRATER",
+    "description": "Стандартный кратер разрушения; запускает destructionCraterToolzer."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_DESTRUCTION_CRATER_NOZP",
+    "description": "Вариант кратера разрушения с Toolzer_NOZP, настроенным иначе обрабатывать зеропласт."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_DESTRUCTION_CRATER_NO_DESTRUCT_ALL_ZEROPLAST",
+    "description": "Вариант кратера, которому отдельный Toolzer запрещает разрушать весь зеропласт."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_DEBRIS_CRATER",
+    "description": "Кратер от обломков; создаётся специальным классом terDebrisCraterType."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_MISSILE_CRATER",
+    "description": "Кратер от снаряда скверны; использует scumMissileCraterToolzer."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_SCUM_DISRUPTOR_CRATER",
+    "description": "Кратер Scum Disruptor с отдельным Toolzer-процессом."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BOMB_MISSILE_CRATER",
+    "description": "Кратер бомбы/ракеты с bombMissileCraterToolzer."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BOMBIE_MISSILE_CRATER",
+    "description": "Кратер авиабомбы Bombie с отдельным Toolzer."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_ROCKET_MISSILE_CRATER",
+    "description": "Кратер ракеты с rocketMissileCraterToolzer."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_VOLCANO_CRATER",
+    "description": "Кратер вулкана скверны с volcanoCraterToolzer."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_NATURE_MOUNTAIN",
+    "description": "Сценарный геологический объект горы без собственной m3d-модели; запускает CGeoInfluence для деформации ландшафта."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_NATURE_WORM",
+    "description": "Сценарный природный червь без m3d-модели в атрибуте; движется по поверхности и управляет геопроцессом CGeoWorm."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_NATURE_RIFT",
+    "description": "Сценарный разлом без собственной m3d-модели; создаёт геологический разрыв через geoBreak1."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_NATURE_CLEFT",
+    "description": "Сценарная сеть трещин без m3d-модели; использует CTerraCleftSystem и радиальную генерацию трещин."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_NATURE_FACE",
+    "description": "Сценарная движущаяся геологическая голова без собственной m3d-модели; перемещается к цели и деформирует поверхность через s_HeadGeoAction."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_STATIC_NATURE",
+    "description": "Базовый статический природный объект с моделью по умолчанию dzot.m3d. На картах модель можно заменить; флаги NATURE_FLAG_* управляют разрушением, коллизиями и светом."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FALL_TREE",
+    "description": "Эффект падающего дерева без постоянной модели в атрибуте: имя модели передаётся объекту, после чего он падает вокруг оси и исчезает."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_MARK",
+    "description": "Зарезервированный идентификатор служебной метки. В активной AttributeLibrary записи нет, поэтому текущая фабрика не создаёт соответствующий объект."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_FALL_STRUCTURE",
+    "description": "Временные падающие останки разрушенного здания; копируют его визуальное представление и используют задержку, скорость и ускорение падения."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_UNIT_CORPSE",
+    "description": "Устаревший/зарезервированный идентификатор останков юнита. Его конфигурация в UnitAttribute.prm закомментирована; активный UNIT_ATTRIBUTE_CORPSE_DYNAMIC использует другой ClassID."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BUILDING_HOLOGRAM",
+    "description": "Временная голограмма строящегося здания; связана с родительским зданием и отображает прогресс через масштаб модели."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_BUILDING_UNINSTALL",
+    "description": "Временный визуальный объект демонтажа здания; проигрывает исчезновение/голографический эффект и уничтожается по таймеру."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_CORPSE_DYNAMIC",
+    "description": "Активный тип динамических останков юнита: копирует параметры оригинала, участвует в физике, затем разрушается и может оставить кратер."
+  },
+  {
+    "name": "UNIT_ATTRIBUTE_MAX",
+    "description": "Конечный маркер перечисления terUnitAttributeID; задаёт размер диапазона и не имеет конфигурации или игровой реализации."
+  },
+  {
+    "name": "UNIT_CLASS_ID_NONE",
+    "description": "Нулевой ClassID: атрибут не соответствует создаваемому C++-классу; terPlayer::createUnit возвращает null."
+  },
+  {
+    "name": "UNIT_CLASS_ID_PROJECTILE_DEBRIS",
+    "description": "Летящий обломок: наследует баллистическое движение снаряда и использует набор моделей обломков из конфигурации. Фабрика terPlayer::createUnit выбирает класс terProjectileDebris по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_PROJECTILE_DEBRIS_CRATER",
+    "description": "Обломок, при взрыве создающий кратер; расширяет обычный снаряд-обломок обработкой разрушения. Фабрика terPlayer::createUnit выбирает класс terProjectileDebrisCrater по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_PROJECTILE_BULLET",
+    "description": "Баллистический снаряд: сохраняет скорость и источник, движется к цели, проверяет столкновения и наносит урон. Фабрика terPlayer::createUnit выбирает класс terProjectileBullet по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_PROJECTILE_MISSILE",
+    "description": "Управляемая ракета: после запуска сопровождает цель, корректирует маршрут и поражает её при столкновении. Фабрика terPlayer::createUnit выбирает класс terProjectileMissile по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_PROJECTILE_UNDERGROUND",
+    "description": "Подземный снаряд: перемещается под поверхностью, отслеживает пройденную позицию и оставляет следы/кратеры по конфигурации. Фабрика terPlayer::createUnit выбирает класс terProjectileUnderground по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_SCUM_STORM",
+    "description": "Движущийся смерч скверны: управляет свободным движением и временем жизни после запуска к цели. Фабрика terPlayer::createUnit выбирает класс terProjectileScumStorm по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_IRON_DESTRUCTION_CRATER",
+    "description": "Служебный объект разрушения, запускающий формирование разрушительного кратера. Фабрика terPlayer::createUnit выбирает класс terDestructionCraterType по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_IRON_DEBRIS_CRATER",
+    "description": "Служебный объект последствий взрыва, связанный с образованием кратера обломками. Фабрика terPlayer::createUnit выбирает класс terDebrisCraterType по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_CRATER",
+    "description": "Кратер на карте: применяет Toolzer к ландшафту, показывает эффект и удаляется по таймеру жизни. Фабрика terPlayer::createUnit выбирает класс terCrater по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_TRUCK",
+    "description": "Ковш — небольшой наземный транспортный объект с собственным перемещением и физическими параметрами. Фабрика terPlayer::createUnit выбирает класс terUnitTruck по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_MONK",
+    "description": "Класс Monk присутствует в перечислении и конфигурации, но ветка фабрики содержит xassert и возвращает null; отдельный C++-класс не создаётся."
+  },
+  {
+    "name": "UNIT_CLASS_ID_STATIC_NATURE",
+    "description": "Статический природный объект карты: загружает произвольную модель, обрабатывает флаги разрушения, коллизий и освещения. Фабрика terPlayer::createUnit выбирает класс terNatureObject по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_NATURE_MOUNTAIN",
+    "description": "Геологический объект горы: при старте запускает инструмент деформации ландшафта CGeoInfluence. Фабрика terPlayer::createUnit выбирает класс terNatureMountain по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_NATURE_WORM",
+    "description": "Природный подземный червь: выбирает направление и управляет геопроцессом CGeoWorm. Фабрика terPlayer::createUnit выбирает класс terNatureWorm по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_NATURE_RIFT",
+    "description": "Природный разлом: создаёт и периодически поддерживает геологический разрыв geoBreak1. Фабрика terPlayer::createUnit выбирает класс terNatureRift по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_NATURE_CLEFT",
+    "description": "Природная трещина: инициализирует CTerraCleftSystem, которая строит радиальную сеть трещин. Фабрика terPlayer::createUnit выбирает класс terNatureCleft по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_NATURE_FACE",
+    "description": "Подвижная геологическая «голова»: перемещается к цели и запускает s_HeadGeoAction для деформации поверхности. Фабрика terPlayer::createUnit выбирает класс terNatureFace по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_SQUAD",
+    "description": "Отряд легионеров: управляет построением, приказами, атакой, транспортом, ремонтом и мутациями базовых юнитов. Фабрика terPlayer::createUnit выбирает класс terUnitSquad по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FALL_TREE",
+    "description": "Падающее дерево: проигрывает падение вокруг заданной оси, изменяет прозрачность и завершает жизненный цикл. Фабрика terPlayer::createUnit выбирает класс terNatureFallTree по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_CORRIDOR_ALPHA",
+    "description": "Входной коридор телепортации фрейма; управляет появлением/исчезновением и параметрами коридора Альфа. Фабрика terPlayer::createUnit выбирает класс terCorridorAlpha по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_CORRIDOR_OMEGA",
+    "description": "Коридор Омега для перемещения фрейма; реализует отдельные параметры появления и исчезновения. Фабрика terPlayer::createUnit выбирает класс terCorridorOmega по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FALL_STRUCTURE",
+    "description": "Падающие останки здания: копируют представление родителя, падают с заданной скоростью и затем исчезают. Фабрика terPlayer::createUnit выбирает класс terFallStructure по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_UNIT_CORPSE",
+    "description": "Останки юнита: копируют родительский объект, ограничивают время существования и могут создать кратер. Фабрика terPlayer::createUnit выбирает класс terUnitCorpse по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FRAME",
+    "description": "Фрейм игрока: мобильная база, источник энергии и зеропласта, центр строительства и стыковки юнитов. Фабрика terPlayer::createUnit выбирает класс terFrame по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_TERRAIN_MASTER",
+    "description": "Бригадир — летающий строитель, выполняющий работы с ландшафтом и взаимодействующий со строительной системой. Фабрика terPlayer::createUnit выбирает класс terUnitTerrainMaster по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_BUILD_MASTER",
+    "description": "Прораб — строительный юнит, обслуживающий возведение зданий и строительные блоки. Фабрика terPlayer::createUnit выбирает класс terUnitBuildMaster по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_GENERIC_BUILDING",
+    "description": "Базовое здание: строительство, подключение, питание, ремонт, улучшение, демонтаж и разрушение. Фабрика terPlayer::createUnit выбирает класс terBuilding по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_BUILDING_ENVIRONMENT",
+    "description": "Нейтральное строение окружения: использует общую модель здания, но не ремонтируется и не проигрывает обычные цепочки. Фабрика terPlayer::createUnit выбирает класс terBuildingEnvironment по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_BUILDING_BLOCK",
+    "description": "Строительный блок — материальный объект, участвующий в процессе возведения зданий. Фабрика terPlayer::createUnit выбирает класс terUnitBuildingBlock по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_CORE",
+    "description": "Ядро: энергетическое здание с защитным полем, собственными анимациями и визуализацией источника света. Фабрика terPlayer::createUnit выбирает класс terProtector по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_COMMANDER",
+    "description": "Командный центр: энергозависимое здание, владеющее отрядом и управляющее его базовыми операциями. Фабрика terPlayer::createUnit выбирает класс terBuildingCommandCenter по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_PLANT",
+    "description": "Завод базовых юнитов: ставит производство в очередь, расходует ресурсы и передаёт готовых легионеров отрядам. Фабрика terPlayer::createUnit выбирает класс terBuildingPlant по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_LEGIONARY",
+    "description": "Легионер: движение в отряде, выбор и атака цели, стрельба, повреждения, транспортировка атомов и мутации. Фабрика terPlayer::createUnit выбирает класс terUnitLegionary по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_BUILDING_ENERGY",
+    "description": "Энергетическое здание: проверяет возможность включения и управляет питанием, анимацией и подсветкой. Фабрика terPlayer::createUnit выбирает класс terBuildingEnergy по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_BUILDING_MILITARY",
+    "description": "Военное здание: сканирует цели, выбирает атаку, показывает радиусы и управляет оружием и спецоружием. Фабрика terPlayer::createUnit выбирает класс terBuildingMilitary по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_BUILDING_POWERED",
+    "description": "Энергозависимое здание: проверяет подключение к энергосети и меняет запросы на ремонт в зависимости от питания. Фабрика terPlayer::createUnit выбирает класс terBuildingPowered по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_NATURE_TORPEDO",
+    "description": "Подземная торпеда: движется в заданном направлении на заданную дистанцию и создаёт геологическое воздействие. Фабрика terPlayer::createUnit выбирает класс terNatureTorpedo по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_NATURE_FAULT",
+    "description": "Геологический сдвиг: создаёт и обновляет sGeoFault для формирования уступа/разлома. Фабрика terPlayer::createUnit выбирает класс terNatureFault по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_SPOT",
+    "description": "Генератор скверны: периодически создаёт рои, управляет сном, активацией, целями, сохранением и уничтожением роя. Фабрика terPlayer::createUnit выбирает класс terFilthSpot по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_ANTS",
+    "description": "Наземное существо скверны: движется к цели в составе роя муравьёв, рождается через геоэффект и атакует по параметрам роя. Фабрика terPlayer::createUnit выбирает класс terFilthAnt по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_WASP",
+    "description": "Летающее существо скверны: движется по сплайну, меняет высоту и переходит в режим атаки вместе с роем. Фабрика terPlayer::createUnit выбирает класс terFilthWasp по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_GHOST",
+    "description": "Привидение скверны: перемещается между точками, использует анимации появления/атаки и поражает цель лучом. Фабрика terPlayer::createUnit выбирает класс terFilthGhost по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_EYE",
+    "description": "Глаз скверны: поднимается над ландшафтом, движется к точке атаки и выполняет последовательность атаки и разрушения. Фабрика terPlayer::createUnit выбирает класс terFilthEye по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_CROW",
+    "description": "Ворона скверны: летает по сплайну, выбирает отдельную цель и входит в режим атаки по команде роя. Фабрика terPlayer::createUnit выбирает класс terFilthCrow по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_DAEMON",
+    "description": "Демон скверны: перемещается с визуальными следами, деформирует землю и усиливается в berserk-режиме на зеропласте. Фабрика terPlayer::createUnit выбирает класс terFilthDaemon по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_DRAGON_HEAD",
+    "description": "Голова дракона скверны: ведёт связанное тело по сплайну, выбирает цель, высоту и атаку. Фабрика terPlayer::createUnit выбирает класс terFilthDragonHead по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_DRAGON_BODY",
+    "description": "Сегмент тела или хвоста дракона: связывается с соседними сегментами и повторяет движение головы. Фабрика terPlayer::createUnit выбирает класс terFilthDragonBody по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_RAT",
+    "description": "Наземная крыса/змея скверны: следует за роем к цели, атакует и проигрывает отдельный процесс гибели. Фабрика terPlayer::createUnit выбирает класс terFilthRat по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_WORM",
+    "description": "Червь скверны: появляется из земли, движется вместе с CGeoWorm и наносит контактный урон. Фабрика terPlayer::createUnit выбирает класс terFilthWorm по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_SHARK",
+    "description": "Акула скверны: движется по сплайну под/над поверхностью, создаёт геоволну и завершает атаку по таймеру. Фабрика terPlayer::createUnit выбирает класс terFilthShark по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_FILTH_VOLCANO",
+    "description": "Камень/снаряд вулкана скверны: летит по заданным скоростям, сталкивается с объектами и наносит периодический урон. Фабрика terPlayer::createUnit выбирает класс terFilthVolcano по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_ALPHA_POTENTIAL",
+    "description": "Служебный объект потенциала коридора Альфа, используемый механикой телепортации. Фабрика terPlayer::createUnit выбирает класс terUnitAplhaPotential по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_BUILDING_HOLOGRAM",
+    "description": "Голограмма строящегося здания: связана с исходным зданием и отображает масштаб/прогресс строительства. Фабрика terPlayer::createUnit выбирает класс terBuildingHologram по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_BUILDING_UNINSTALL",
+    "description": "Визуальный объект демонтажа здания: временно показывает исчезновение и голографический эффект. Фабрика terPlayer::createUnit выбирает класс terBuildingUninstall по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_GEO_INFLUENCE",
+    "description": "Периодический геопроцесс поднятия/опускания земли через CGeoInfluence с активацией и таймерами. Фабрика terPlayer::createUnit выбирает класс terGeoInfluence по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_GEO_BREAK",
+    "description": "Периодический генератор разрывов ландшафта geoBreak1 с настраиваемым числом разломов. Фабрика terPlayer::createUnit выбирает класс terGeoBreak по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_GEO_FAULT",
+    "description": "Периодический генератор геологического сдвига заданной длины и направления. Фабрика terPlayer::createUnit выбирает класс terGeoFault по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_CORPSE_DYNAMIC",
+    "description": "Динамические останки: сохраняют исходные атрибуты, обрабатывают физику и столкновения, затем разрушаются и создают кратер. Фабрика terPlayer::createUnit выбирает класс terCorpseDynamic по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_GEO_HEAD",
+    "description": "Периодический геопроцесс s_HeadGeoAction, управляемый общими таймерами сна и атаки. Фабрика terPlayer::createUnit выбирает класс terGeoHead по этому ClassID."
+  },
+  {
+    "name": "UNIT_CLASS_ID_MAX",
+    "description": "Конечный маркер terUnitClassID, используемый как размер/граница диапазона; фабрика не создаёт объект."
+  },
+  {
+    "name": "FILTH_SPOT_ID_NONE",
+    "description": "Нулевой тип спота: скверна не выбрана. В SetFilthParamID попадает в default с assert и не создаёт рой или модель."
+  },
+  {
+    "name": "FILTH_SPOT_ID_ANTS",
+    "description": "Создаёт рои муравьёв первого набора: спот размещает terFilthSwarmAnt, который постепенно генерирует наземных муравьёв и ведёт их к цели. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_WASP",
+    "description": "Создаёт рой ос: появление через отверстия в земле, сплайн-полёт, набор высоты и переход в атаку. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_DRAGON",
+    "description": "Создаёт первого дракона из связанных головы, сегментов тела и хвоста; голова ведёт цепочку и выбирает атаку. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_GHOST",
+    "description": "Создаёт привидения: рой управляет их появлением, перемещением к цели и лучевой атакой. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_EYE",
+    "description": "Создаёт летающие глаза на роевой логике осы; GenerationProcess передаёт атрибут FILTH_WASP_EYE, а не самостоятельный FILTH_EYE. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_CROW",
+    "description": "Создаёт ворон; рой назначает цели, а птицы летят по сплайнам и по очереди переходят в атаку. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_DAEMON",
+    "description": "Создаёт демонов с деформацией земли и визуальными следами; на зеропласте возможен berserk-режим. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_RAT",
+    "description": "Создаёт рои крыс: наземные существа появляются постепенно, следуют к цели и атакуют её. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_WORM",
+    "description": "Создаёт червя, связанного с геопроцессом CGeoWorm; рой движется к цели, а червь атакует контактом. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_SHARK",
+    "description": "Создаёт акул: сплайн-движение, геоволна и всплытие/погружение управляются terFilthSwarmShark. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_VOLCANO",
+    "description": "Создаёт вулкан, выбрасывающий множество камней со случайными скоростями; камни наносят урон и создают последствия вулкана. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_ANTS2",
+    "description": "Создаёт второй вариант муравьёв; использует terFilthSwarmAnt и terFilthAnt2BaseParameter. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_SNAKE",
+    "description": "Создаёт змей через класс крысиного роя; отдельный атрибут задаёт змеиную модель и урон. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_DRAGON2",
+    "description": "Создаёт второго дракона с отдельными моделями головы, тела и хвоста и параметрами terFilthDragonPrm2. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_VOLCANO_SCUM_DISRUPTOR",
+    "description": "Вариант вулкана от Scum Disruptor: больше существ, повышенные скорости выброса и отдельная частота урона. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_A_ANTS",
+    "description": "Создаёт муравьёв нового A-набора с моделью aant.m3d на базовой логике муравьиного роя. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_A_CROW",
+    "description": "Создаёт ворон нового A-набора с моделью abird.m3d; поведение роя общее с обычными воронами. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_A_DAEMON",
+    "description": "Создаёт демонов нового A-набора с моделью ad_DAEMON.M3D и общей логикой демона. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_A_DRAGON",
+    "description": "Создаёт A-дракона из трёх отдельных моделей; использует terFilthDragonPrmA для выбора атрибутов всех сегментов. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_A_EYE",
+    "description": "Создаёт глаза A-набора с моделью aeye.M3D через роевую логику осы. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_A_RAT",
+    "description": "Создаёт крыс A-набора с моделью arat.M3D через terFilthSwarmRat. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_A_SPIDER",
+    "description": "Создаёт пауков A-набора; использует второй муравьиный рой и модели aspider.M3D/aspider1.M3D. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_A_WASP",
+    "description": "Создаёт ос A-набора с моделью awasp.M3D; GenerationProcess явно выбирает соответствующий атрибут. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "FILTH_SPOT_ID_A_WORM",
+    "description": "Создаёт червя A-набора с моделью aworm.M3D на общей логике terFilthWorm. Общий terFilthSpot управляет периодом генерации, сном и временем атаки."
+  },
+  {
+    "name": "NATURE_FLAG_NONE",
+    "description": "Нулевой флаг природного объекта: разрушение, реальные коллизии и освещение отключены; используется как пустая битовая маска."
+  },
+  {
+    "name": "NATURE_FLAG_DESTROY",
+    "description": "Бит 1: природный объект можно разрушать. Nature.cpp проверяет флаг при получении урона, столкновениях и удалении объектов в области."
+  },
+  {
+    "name": "NATURE_FLAG_REAL",
+    "description": "Бит 2: включает реальные столкновения природного объекта; Nature.cpp создаёт/учитывает физическую точку объекта."
+  },
+  {
+    "name": "NATURE_FLAG_LIGHT",
+    "description": "Бит 4: объект испускает свет; при обновлении AvatarQuant Nature.cpp включает освещение модели."
+  }
+]
